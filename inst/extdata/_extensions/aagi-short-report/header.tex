@@ -19,9 +19,6 @@ $endfor$
 
 \usepackage[$if(papersize)$$papersize$paper,$endif$left=12mm,right=12mm,top=22mm,bottom=22mm]{geometry}
 
-% Force placement of table
-\usepackage{float}
-\floatplacement{table}{H}
 
 % Random texts
 \usepackage{lipsum}
@@ -29,6 +26,61 @@ $endfor$
 % Colours and graphics
 \usepackage[dvipsnames,svgnames,x11names,table]{xcolor}
 \usepackage{graphicx}
+
+% ---------------------------------------
+% Pandoc features
+% (this file replaces pandoc's default LaTeX template, so the packages pandoc
+% normally loads on demand for tables, images and strikeout must be here)
+% ---------------------------------------
+$if(tables)$
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+$if(multirow)$
+\usepackage{multirow}
+$endif$
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+$endif$
+
+% Scale images down to fit the text width/height
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{%
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+\makeatother
+
+$if(svg)$
+\usepackage{svg}
+$endif$
+
+$if(strikeout)$
+\usepackage{soul}
+$endif$
+
+$if(csquotes)$
+\usepackage[$for(csquotesoptions)$$csquotesoptions$$sep$,$endfor$]{csquotes}
+$endif$
+
+% Force placement of tables and figures. Figures must not float either: a
+% longtable (knitr::kable output) started while a figure is still pending
+% cannot break across pages and runs off the bottom of the page.
+\usepackage{float}
+\floatplacement{table}{H}
+\floatplacement{figure}{H}
 
 % AAGI palette colours
 \usepackage{xcolor}
@@ -131,7 +183,9 @@ $endif$
   \fancyhf{}
   \fancyhead[R]{%
     \noindent\makebox[\textwidth][r]{%
-      \includegraphics[height=2.3cm]{$assetpath$/AAGI_logo}\hspace*{-0.5cm}}}
+      % zero-height box: otherwise fancyhdr enlarges \headheight to fit the logo,
+      % which pushes the body of every later page down into the footer
+      \raisebox{-1.85cm}[0pt][0pt]{\includegraphics[height=2.3cm]{$assetpath$/AAGI_logo}}\hspace*{-0.5cm}}}
   \fancyfoot[C]{
   $if(partner-logo)$
     \begin{tabular}{cl}
@@ -212,7 +266,6 @@ $if(links-as-footnotes)$
   \renewcommand{\href}[2]{#2\footnote{\protect\url{#1}}}
 $endif$
 
-\newcommand{\pandocbounded}[1]{#1}
 
 % ---------------------------------------
 % Appendix Setup
@@ -227,8 +280,6 @@ $endif$
 \begin{document}
 \pagestyle{otherpages}
 \thispagestyle{firstpage}
-\newgeometry{left=12mm, right=12mm, top=20mm, bottom=24mm, includefoot}
-\afterpage{\aftergroup\restoregeometry}
 
 %%% First page top-matter
 $if(colspace)$
