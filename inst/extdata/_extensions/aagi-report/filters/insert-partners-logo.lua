@@ -1,5 +1,18 @@
 -- insert-partners-logo.lua
--- This filter inserts the Partners logo after the title block
+-- This filter inserts the AAGI logo (top right) and the Partners logo after the title block
+
+-- Path to a bundled asset, relative to the document being rendered, so it is
+-- found (and embedded) wherever the qmd is in the project
+local function asset(name)
+  local abs = quarto.utils.resolve_path("../assets/" .. name)
+  local input_dir = pandoc.path.directory(quarto.doc.input_file)
+  return pandoc.path.make_relative(abs, input_dir)
+end
+
+local function aagi_logo()
+  return pandoc.RawBlock('html',
+    '<div class="sidebar-logo"><img class="logo-img" src="' .. asset("AAGI_logo.png") .. '" alt="AAGI logo"></div>')
+end
 
 -- Function to add content after the title block
 function add_after_title(meta)
@@ -36,9 +49,7 @@ function add_after_title(meta)
 }
 </style>
 <div class="partners-overlay-container">
-  <!-- Uncomment the line below to use a local image -->
-  <img class="project-partner-img" src="_extensions/aagi-report/assets/Project_partner.svg" alt="Project Partners">
-  <!-- <img class="project-partner-img" src="https://github.com/AAGI-AUS/AAGI-Style-Guide-and-Logos/blob/main/assets/Project_partner.svg?raw=true" alt="Project Partners"> -->
+  <img class="project-partner-img" src="]] .. asset("Project_partner.svg") .. [[" alt="Project Partners">
   <img class="extra-partner-img" src="]] .. logo_path .. [[" alt="Partner Logo">
 </div>
 ]]
@@ -55,9 +66,7 @@ function add_after_title(meta)
 }
 </style>
 <div class="aagi-partners-container">
-  <!-- Uncomment the line below to use a local image -->
-  <img src="_extensions/aagi-report/assets/Partners.svg" style="max-width: 100%;" />
-  <!-- <img src="https://github.com/AAGI-AUS/AAGI-Style-Guide-and-Logos/blob/main/assets/Partners.svg?raw=true" style="max-width: 100%;" /> -->
+  <img src="]] .. asset("Partners.svg") .. [[" alt="Partners" style="max-width: 100%;" />
 </div>
 ]]
     return { pandoc.RawBlock('html', html) }
@@ -67,7 +76,7 @@ end
 -- Main function
 
 function Pandoc(doc)
-  local new_blocks = {}
+  local new_blocks = { aagi_logo() }
   local added_partners = false
   local meta = doc.meta
 
