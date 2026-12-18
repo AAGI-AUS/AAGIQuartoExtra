@@ -109,5 +109,13 @@ new_aagi_document <- function(
     con = paste0(file_name, ".qmd", collapse = "")
   )
 
+  # The template cites from references.bib, so place a copy next to the qmd
+  # (never overwrite a bibliography the user already has)
+  file.copy(
+    from = paste0("_extensions/", ext_name, "/references.bib"),
+    to = file.path(dirname(file_name), "references.bib"),
+    overwrite = FALSE
+  )
+
   rstudioapi::navigateToFile(paste0(file_name, ".qmd", collapse = ""))
 }

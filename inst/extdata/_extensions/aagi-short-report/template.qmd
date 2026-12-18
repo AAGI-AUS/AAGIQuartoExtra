@@ -18,9 +18,6 @@ email: "your.email@adelaide.edu.au"          # Contact email for the primary aut
 version-number: "1.0"                               # Version of the report
 
 # Additional Display Options
-lot: false                                   # List of Tables (true/false)
-lof: false                                    # List of Figures (true/false)
-pagebreak-before-h1: false                    # Pagebreak before level 1 headings (true/false)
 partner-logo: #"_extensions/aagi-report/assets/AAGI_logo.pdf"  # Path to the partner logo (PDF version)
 bibliography: references.bib                 # Path to bibliography file
 
@@ -45,7 +42,7 @@ Executive summary goes here. Summarise the work that was provided by AAGI and th
 
 # Introduction
 
-The report body text goes here. The section titles are provided as a guide and for consistency across reports [@ggplot2], but feel free to modify them if they are not relevant or if using a different set of titles enhances the readability of your report. Use theme colours for emphasis if you like.
+The report body text goes here. The section titles are provided as a guide and for consistency across reports [@ggplot2], but feel free to modify them if they are not relevant or if using a different set of titles enhances the readability of your report. Use theme colours for emphasis if you like ([AAGI blue: #00808b]{.aagi-blue}, [AAGI green: #b6d438]{.aagi-green}, [AAGI black: #414042]{.aagi-black}).
 
 In this Introduction section, outline the goals of the research project and any necessary background to provide contexts and rationale for the research/work.
 
@@ -75,15 +72,13 @@ Detail also the approach taken for the data analysis work here (or in a separate
 
 Include all of the results of the analytical work, and discuss the findings and their implications with respect to the research question.
 
-::: landscape-section
-Example R code for generating @fig-example1 in a landscape layout:
+Example R code for generating @fig-example1:
 
 ```{r, echo=FALSE}
 #| fig.cap: "Example plot"
 #| label: fig-example1
 plot(pressure)
 ```
-:::
 
 # Datasets and metadata
 

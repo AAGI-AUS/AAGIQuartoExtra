@@ -70,11 +70,6 @@ aagi_project <- function(path, ...) {
     }
   }
 
-  # Move the references.bib file to the root directory
-  file.copy(from = fs::path(path, "_extensions", template_ext, "references", ext = "bib"),
-            to = fs::path(path, "references", ext = "bib"),
-            overwrite = TRUE)
-
   # Initialize python virtual environment
   if (dots$python_venv) {
     python_venv_dir <- fs::path(path, "pyenv")

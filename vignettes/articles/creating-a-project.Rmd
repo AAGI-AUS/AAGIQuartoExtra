@@ -125,6 +125,16 @@ AAGIQuartoExtra::download_fonts()
 
 If the fonts are downloaded successfully, the template will from now use Proxima Nova. If the download fails or the font is unavailable, Arial will continue to be used as the fallback.
 
+When rendering the HTML report without the fonts, Quarto shows a few `Could not fetch resource ... Proxima Nova ... .otf` warnings. These are harmless: the document still renders and uses the fallback font.
+
+### Diagrams in PDF and Word
+
+Mermaid and Graphviz diagrams (```` ```{mermaid} ```` / ```` ```{dot} ````) are drawn with a headless browser when rendering to PDF or Word. If the render hangs or fails on a diagram, install it once with:
+
+```bash
+quarto install chrome-headless-shell
+```
+
 ## 5. Setting up Git and GitHub for version control
 
 Version control is essential for managing changes and collaborating effectively in data analysis projects. You can set up Git and GitHub for your project using the `usethis` package. To configure Git for your project:

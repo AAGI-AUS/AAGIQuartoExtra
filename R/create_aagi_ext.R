@@ -101,7 +101,15 @@ create_aagi_ext <- function(
   }
 
   writeLines(
-    text = template_lines, 
+    text = template_lines,
     con = paste0(path, "/", file_name, ".qmd")
   )
+
+  # The template cites from references.bib, so place a copy next to the qmd
+  # (never overwrite a bibliography the user already has)
+  invisible(file.copy(
+    from = fs::path(ext_dir, ext_name, "references.bib"),
+    to = fs::path(path, dirname(file_name), "references.bib"),
+    overwrite = FALSE
+  ))
 }
