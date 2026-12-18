@@ -49,6 +49,7 @@ contributes:
       filters:                                 # Specify filters for modifications
         - filters/landscape.lua                # Filter to enable landscape orientation
         - filters/include-graphics-path.lua            # Filter to include graphics path
+        - filters/aagi-colours.lua              # Colour text with the AAGI palette
 
     # ----------------------- DOCX CONFIGURATION --------------------------
     docx:
@@ -63,6 +64,7 @@ contributes:
         - filters/pagebreak-before-h1.lua       # Filter to insert page breaks before H1 headings
         - filters/landscape.lua                 # Filter to enable landscape orientation
         - filters/apply-headers.lua             # Filter to apply headers to the doc when using section breaks
+        - filters/aagi-colours.lua              # Colour text with the AAGI palette
     
     # ----------------------- HTML CONFIGURATION --------------------------
     html:
@@ -79,3 +81,4 @@ contributes:
       filters:
         - filters/insert-partners-logo.lua      # Insert Partners logo after title
         - filters/add-author-email.lua          # Associate email with first author
+        - filters/aagi-colours.lua              # Colour text with the AAGI palette

@@ -45,7 +45,7 @@ Executive summary goes here. Summarise the work that was provided by AAGI and th
 
 # Introduction
 
-The report body text goes here. The section titles are provided as a guide and for consistency across reports [@ggplot2], but feel free to modify them if they are not relevant or if using a different set of titles enhances the readability of your report. Use theme colours for emphasis if you like (\textcolor{AAGIblue}{AAGI blue: \#00808b}, \textcolor{AAGIgreen}{AAGI green: \#b6d438}, \textcolor{AAGIblack}{AAGI black: \#414042}).
+The report body text goes here. The section titles are provided as a guide and for consistency across reports [@ggplot2], but feel free to modify them if they are not relevant or if using a different set of titles enhances the readability of your report. Use theme colours for emphasis if you like ([AAGI blue: #00808b]{.aagi-blue}, [AAGI green: #b6d438]{.aagi-green}, [AAGI black: #414042]{.aagi-black}).
 
 In this Introduction section, outline the goals of the research project and any necessary background to provide contexts and rationale for the research/work.
 
