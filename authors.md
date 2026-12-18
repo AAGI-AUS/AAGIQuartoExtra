@@ -8,7 +8,7 @@
 ## Citation
 
 Source:
-[`DESCRIPTION`](https://github.com/AAGI-AUS/AAGIQuartoExtra/blob/master/DESCRIPTION)
+[`DESCRIPTION`](https://github.com/AAGI-AUS/AAGIQuartoExtra/blob/v1.0.0/DESCRIPTION)
 
 Fernandez J (2026). *AAGIQuartoExtra: Facilitates the Creation of AAGI
 Quarto Documents*. R package version 1.0.0,
