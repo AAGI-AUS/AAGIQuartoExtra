@@ -1,4 +1,4 @@
 # License
 
     YEAR: 2024
-    COPYRIGHT HOLDER: AAGIQuartoExtra authors
+    COPYRIGHT HOLDER: Grains Research and Development Corporation (GRDC)
