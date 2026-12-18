@@ -11,8 +11,13 @@ function Pandoc(doc)
     doc.meta.title = pandoc.MetaString(sectitle_text)
     
     -- Set the original title as subtitle
-    -- Set the original subtitle as smaller text
-    doc.meta.subtitle = pandoc.MetaInlines({pandoc.Str( title), pandoc.LineBreak(), pandoc.Subscript(pandoc.utils.stringify(doc.meta.subtitle))})
+    -- Set the original subtitle (if any) as smaller text
+    local subtitle = { pandoc.Str(title) }
+    if doc.meta.subtitle then
+      table.insert(subtitle, pandoc.LineBreak())
+      table.insert(subtitle, pandoc.Subscript(pandoc.utils.stringify(doc.meta.subtitle)))
+    end
+    doc.meta.subtitle = pandoc.MetaInlines(subtitle)
   end
 
   return doc
