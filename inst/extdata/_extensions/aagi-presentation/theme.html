@@ -70,7 +70,8 @@ for (let i = 0; i < video_div.length; i++) {
   slide_div[i].removeAttribute("data-background-video");
 }
 
-Reveal.getCurrentSlide().querySelectorAll("video").forEach(x => x.play());
+// Only background videos and ones marked data-autoplay start on their own.
+Reveal.getCurrentSlide().querySelectorAll("video.background-video-div, video[data-autoplay]").forEach(x => x.play());
 
 // Each time we advance slides, as the background videos aren't loaded
 // unless they are a few slides away
@@ -85,7 +86,8 @@ Reveal.on('slidechanged', event => {
     slide_div[i].removeAttribute("data-background-video");
   }
 
-  Reveal.getCurrentSlide().querySelectorAll("video").forEach(x => x.play());
+  // Only background videos and ones marked data-autoplay start on their own.
+Reveal.getCurrentSlide().querySelectorAll("video.background-video-div, video[data-autoplay]").forEach(x => x.play());
 });
 </script>
 
@@ -144,4 +146,22 @@ progress_div = document.querySelector(".progress");
 if (progress_div !== null) {
   document.querySelector(".slides").prepend(progress_div);
 }
+</script>
+
+<script>
+// Print/PDF export: the logo was moved out of the slides above, so put a copy
+// on every PDF page (reveal builds .pdf-page elements only in ?print-pdf mode).
+function addPdfLogos() {
+  var logo = document.querySelector(".slide-logo");
+  if (logo === null) return;
+  document.querySelectorAll(".pdf-page").forEach(function (page) {
+    if (page.querySelector(".pdf-logo")) return;
+    var copy = logo.cloneNode();
+    copy.classList.remove("slide-logo");
+    copy.classList.add("pdf-logo");
+    page.appendChild(copy);
+  });
+}
+if (document.querySelector(".pdf-page")) addPdfLogos();
+Reveal.on("pdf-ready", addPdfLogos);
 </script>

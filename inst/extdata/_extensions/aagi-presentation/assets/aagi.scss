@@ -184,3 +184,28 @@ td {
   left: -$border-leftright-width;
   height: 2% !important;
 }
+
+// Print/PDF export (?print-pdf): reveal positions each slide inside its own
+// .pdf-page, so the on-screen letterbox border and shadow would shift every
+// page right and clip it. Drop them, and the screen-only chrome, in print.
+html.print-pdf .reveal .slides {
+  border-width: 0 !important;
+  box-shadow: none !important;
+}
+
+html.print-pdf .reveal .progress,
+html.print-pdf .reveal .slide-menu-button {
+  display: none !important;
+}
+
+html.print-pdf .reveal .slide-logo {
+  display: none !important;
+}
+
+html.print-pdf .reveal .pdf-page .pdf-logo {
+  position: absolute;
+  top: 16px;
+  right: 22px;
+  max-height: 52px;
+  z-index: 10;
+}
