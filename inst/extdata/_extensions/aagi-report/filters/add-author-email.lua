@@ -32,11 +32,6 @@ function Meta(meta)
     
     -- Process emails
     local email_html = ""
-    -- Debug: Show type and raw value of meta.email
-    local email_type = meta.email.t or type(meta.email)
-    local email_raw = pandoc.utils.stringify(meta.email)
-    local debug_type_html = '<!-- DEBUG: meta.email.t = ' .. tostring(email_type) .. ', meta.email = ' .. email_raw .. ' -->'
-    
     -- Check if we have multiple emails (as a list)
     local email_list = {}
     if type(meta.email) == "table" then
@@ -59,15 +54,9 @@ function Meta(meta)
       end
     end
     
-    -- After building email_list
-    local debug_html = '<!-- DEBUG: email_list = [' .. table.concat(email_list, ', ') .. '] -->'
-    
-    -- When generating email_html, insert debug_html at the start of the container
     if #email_list > 0 then
       if #email_list == 1 then
         email_html = [[<div class="quarto-title-author-email">]]
-        email_html = email_html .. debug_type_html
-        email_html = email_html .. debug_html
         email_html = email_html .. string.format(
           [[<a href="mailto:%s">%s</a>]], 
           email_list[1], 
@@ -76,8 +65,6 @@ function Meta(meta)
         email_html = email_html .. [[</div>]]
      else
        email_html = [[<div class="quarto-title-author-email"><ul style="padding-left: 0; margin: 0;">]]
-        email_html = email_html .. debug_type_html
-        email_html = email_html .. debug_html
        for _, email in ipairs(email_list) do
           email_html = email_html .. string.format(
             [[<li style="list-style: none;"><a href="mailto:%s">%s</a></li>]], 

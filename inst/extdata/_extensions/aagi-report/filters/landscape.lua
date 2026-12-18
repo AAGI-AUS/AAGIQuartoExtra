@@ -4,6 +4,13 @@ local ooxml = function (s)
   return pandoc.RawBlock('openxml', s)
 end
 
+-- IMPORTANT: the r:id values below (rId13-rId16) must match the header and
+-- footer relationships that pandoc writes for assets/template.docx:
+--   rId13 = header1.xml, rId14 = footer1.xml, rId15 = header2.xml, rId16 = footer2.xml
+-- If template.docx is edited/re-saved in Word, render a document with a
+-- landscape-section, unzip the .docx and check word/_rels/document.xml.rels.
+-- If the ids changed, update them here or headers/footers break (see #2).
+
 -- Define the portrait section break with header and footer references
 local end_portrait_section = ooxml [[
 <w:p>
