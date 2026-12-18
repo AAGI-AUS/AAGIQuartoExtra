@@ -81,6 +81,7 @@ organizes your project with the following folders:
 To set up the proposed structure, just run:
 
 ``` r
+
 AAGIQuartoExtra::setup_folders()
 ```
 
@@ -99,6 +100,7 @@ by renaming and updating their configuration.
 To use this function, simply run:
 
 ``` r
+
 AAGIQuartoExtra::setup_docs()
 ```
 
@@ -149,6 +151,7 @@ Arial font.
 If you want to check if this font is installed, use:
 
 ``` r
+
 AAGIQuartoExtra::check_fonts()
 ```
 
@@ -170,12 +173,28 @@ to ensure you have the correct permissions to download from the
 repository. Run the following command to download the fonts:
 
 ``` r
+
 AAGIQuartoExtra::download_fonts()
 ```
 
 If the fonts are downloaded successfully, the template will from now use
 Proxima Nova. If the download fails or the font is unavailable, Arial
 will continue to be used as the fallback.
+
+When rendering the HTML report without the fonts, Quarto shows a few
+`Could not fetch resource ... Proxima Nova ... .otf` warnings. These are
+harmless: the document still renders and uses the fallback font.
+
+### Diagrams in PDF and Word
+
+Mermaid and Graphviz diagrams (```` ```{mermaid} ```` /
+```` ```{dot} ````) are drawn with a headless browser when rendering to
+PDF or Word. If the render hangs or fails on a diagram, install it once
+with:
+
+``` bash
+quarto install chrome-headless-shell
+```
 
 ## 5. Setting up Git and GitHub for version control
 
@@ -188,6 +207,7 @@ project:
 2.  Run the following commands:
 
 ``` r
+
 usethis::use_git()
 ```
 
@@ -196,6 +216,7 @@ This initializes a Git repository in your project directory.
 To connect your project to a private GitHub repository, run:
 
 ``` r
+
 # If creating a GitHub repository in your personal account
 usethis::use_github(private = TRUE)
 

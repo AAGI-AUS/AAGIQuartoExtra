@@ -15,6 +15,7 @@ To get started:
 ### Enable this universe
 
 ``` r
+
 options(
   repos = c(
     AAGI = 'https://aagi-aus.r-universe.dev',
@@ -26,6 +27,7 @@ options(
 ### Install
 
 ``` r
+
 install.packages("AAGIQuartoExtra")
 ```
 
@@ -35,6 +37,7 @@ You can install the development version of AAGIQuartoExtra from
 [GitHub](https://github.com/) with:
 
 ``` r
+
 if (!require("pak")) {
   install.packages("pak")
 }
@@ -95,6 +98,7 @@ function in the R console. This function will create a new AAGI Quarto
 document in the current working directory.
 
 ``` r
+
 AAGIQuartoExtra::new_aagi_document()
 ```
 
